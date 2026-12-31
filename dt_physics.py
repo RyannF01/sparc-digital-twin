@@ -29,6 +29,11 @@ def solve(B,Ip,ne20,Paux_MW):
         Tnew=W/(3*ne*V*keV_J)
         if abs(Tnew-T)<1e-5: T=Tnew; break
         T=0.6*T+0.4*Tnew
+    else:
+        raise RuntimeError("Power-balance iteration did not converge.")
+    # recompute fusion power at the final converged temperature so T and Pfus match
+    sv=reactivity_DT(max(T,0.3))
+    Pfus=(ne/2)**2*sv*E_DT*V
     return T, Pfus/1e6, Pfus/(Paux_MW*1e6)
 
 if __name__=="__main__":
